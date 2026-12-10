@@ -1,8 +1,0 @@
-User-agent: *
-Allow: /
-Disallow: /cart
-Disallow: /orders
-Disallow: /compare
-Disallow: /account
-
-Sitemap: https://techmarket.example/sitemap.xml
