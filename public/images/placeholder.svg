@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Фото скоро появится">
+  <rect width="800" height="600" fill="#e8edf5"/>
+  <g fill="none" stroke="#9aa7bd" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="300" y="190" width="200" height="220" rx="24"/>
+    <path d="M360 220h80"/>
+    <circle cx="400" cy="370" r="10"/>
+  </g>
+  <text x="400" y="480" text-anchor="middle" font-family="Arial, sans-serif" font-size="28" fill="#7c8aa3">Фото скоро появится</text>
+</svg>
