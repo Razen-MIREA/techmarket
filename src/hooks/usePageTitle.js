@@ -22,7 +22,10 @@ export function usePageTitle(title, { description, noindex = false } = {}) {
       ? `${title} — ${site.name}`
       : `${site.name} — ${site.tagline}`
     const text = description || site.description
-    const url = `${site.url}${window.location.pathname}`
+    // Путь без базовой папки (/techmarket на GitHub Pages), иначе canonical задвоится
+    const base = (import.meta.env?.BASE_URL ?? '/').replace(/\/$/, '')
+    const appPath = window.location.pathname.startsWith(base) ? window.location.pathname.slice(base.length) || '/' : window.location.pathname
+    const url = `${site.url}${appPath}`
 
     document.title = fullTitle
     upsert('meta[name="description"]', 'meta', { name: 'description' }, 'content', text)

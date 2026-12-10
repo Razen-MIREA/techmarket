@@ -5,4 +5,4 @@ Disallow: /orders
 Disallow: /compare
 Disallow: /account
 
-Sitemap: https://techmarket.example/sitemap.xml
+Sitemap: https://razen-mirea.github.io/techmarket/sitemap.xml

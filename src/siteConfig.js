@@ -5,7 +5,7 @@
 export const site = {
   name: 'TechMarket',
   // Адрес сайта для canonical, sitemap и разметки. Замените на свой домен.
-  url: 'https://techmarket.example',
+  url: 'https://razen-mirea.github.io/techmarket',
   tagline: 'Электроника и аксессуары',
   description:
     'Интернет-магазин электроники: смартфоны, наушники, периферия, мониторы и аксессуары с доставкой и гарантией.',

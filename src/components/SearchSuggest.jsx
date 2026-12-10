@@ -80,7 +80,7 @@ export default function SearchSuggest({ value, onChange, onPick }) {
               onMouseEnter={() => setActive(i)}
             >
               {item.kind === 'product' ? (
-                <img src={item.image} alt="" width="48" height="36" loading="lazy" onError={(e) => { e.currentTarget.src = '/images/placeholder.svg' }} />
+                <img src={item.image} alt="" width="48" height="36" loading="lazy" onError={(e) => { e.currentTarget.src = `${import.meta.env.BASE_URL}images/placeholder.svg` }} />
               ) : (
                 <span className="search-suggest__icon" aria-hidden="true">⌕</span>
               )}

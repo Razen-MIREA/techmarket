@@ -241,7 +241,7 @@ const catalog = [
 export const products = catalog.map((p) => ({
   isNew: false,
   alt: p.name,
-  image: `/images/products/${p.id}.jpg`,
+  image: `${import.meta.env?.BASE_URL ?? '/'}images/products/${p.id}.jpg`,
   ...p,
 }))
 

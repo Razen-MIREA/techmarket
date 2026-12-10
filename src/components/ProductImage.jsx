@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 
-export const PLACEHOLDER = '/images/placeholder.svg'
+export const PLACEHOLDER = `${import.meta.env.BASE_URL}images/placeholder.svg`
 
 // Фото товара целиком (object-fit: contain), а свободное место по краям
 // заполняет размытая копия этого же фото. Если файла нет — заглушка.
