@@ -39,22 +39,22 @@ export default function Footer() {
           <div className="site-footer__contacts">
             <h2 className="site-footer__title">Контакты</h2>
             <address className="site-footer__address">
-              <a className="site-footer__row site-footer__phone" href={site.phoneHref}>
-                <span className="site-footer__icon"><PhoneIcon /></span>
-                {site.phone}
-              </a>
-              <a className="site-footer__row" href={`mailto:${site.email}`}>
-                <span className="site-footer__icon"><MailIcon /></span>
-                {site.email}
-              </a>
               <span className="site-footer__row">
                 <span className="site-footer__icon"><PinIcon /></span>
                 {site.address}
               </span>
+              <a className="site-footer__row" href={site.phoneHref}>
+                <span className="site-footer__icon"><PhoneIcon /></span>
+                {site.phone}
+              </a>
               <span className="site-footer__row">
                 <span className="site-footer__icon"><ClockIcon /></span>
                 {site.hours.map((h) => `${h.days}: ${h.time}`).join(', ')}
               </span>
+              <a className="site-footer__row" href={`mailto:${site.email}`}>
+                <span className="site-footer__icon"><MailIcon /></span>
+                {site.email}
+              </a>
             </address>
           </div>
         </div>
