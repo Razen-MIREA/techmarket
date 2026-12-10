@@ -1,15 +1,15 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import ThemeToggle from './ThemeToggle'
-import { CartIcon, CompareIcon, HeartIcon, LogoMark, UserIcon } from './Icons'
+import { CartIcon, CompareIcon, GridIcon, HeartIcon, HomeIcon, InfoIcon, LogoMark, PhoneIcon, UserIcon } from './Icons'
 import { useShop } from '../context/ShopContext'
 import { site } from '../siteConfig'
 
 const links = [
-  { to: '/', label: 'Главная', end: true },
-  { to: '/catalog', label: 'Каталог' },
-  { to: '/about', label: 'О магазине' },
-  { to: '/contacts', label: 'Контакты' },
+  { to: '/', label: 'Главная', end: true, icon: HomeIcon },
+  { to: '/catalog', label: 'Каталог', icon: GridIcon },
+  { to: '/about', label: 'О магазине', icon: InfoIcon },
+  { to: '/contacts', label: 'Контакты', icon: PhoneIcon },
 ]
 
 export default function Header() {
@@ -41,6 +41,7 @@ export default function Header() {
                     'site-nav__link' + (isActive ? ' site-nav__link--active' : '')
                   }
                 >
+                  <span className="site-nav__icon"><link.icon /></span>
                   {link.label}
                 </NavLink>
               </li>
@@ -48,16 +49,19 @@ export default function Header() {
             {/* На телефоне сравнение и избранное — в меню, чтобы шапка не была перегружена */}
             <li className="site-nav__item site-nav__mobile-only">
               <NavLink to="/compare" className={({ isActive }) => 'site-nav__link' + (isActive ? ' site-nav__link--active' : '')}>
+                <span className="site-nav__icon"><CompareIcon /></span>
                 Сравнение{compareItems.length > 0 ? ` (${compareItems.length})` : ''}
               </NavLink>
             </li>
             <li className="site-nav__item site-nav__mobile-only">
               <NavLink to="/catalog?favorites=1" className="site-nav__link">
+                <span className="site-nav__icon"><HeartIcon /></span>
                 Избранное{favorites.length > 0 ? ` (${favorites.length})` : ''}
               </NavLink>
             </li>
             <li className="site-nav__item site-nav__mobile-only">
               <NavLink to="/account" className={({ isActive }) => 'site-nav__link' + (isActive ? ' site-nav__link--active' : '')}>
+                <span className="site-nav__icon"><UserIcon /></span>
                 Личный кабинет
               </NavLink>
             </li>

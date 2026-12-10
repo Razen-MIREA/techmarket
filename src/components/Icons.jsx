@@ -92,3 +92,57 @@ export const ClockIcon = () => (
     <path d="M12 7v5l3 2" />
   </svg>
 )
+
+export const HomeIcon = () => (
+  <svg {...base}>
+    <path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" />
+  </svg>
+)
+
+export const GridIcon = () => (
+  <svg {...base}>
+    <rect x="3" y="3" width="7" height="7" rx="1.5" />
+    <rect x="14" y="3" width="7" height="7" rx="1.5" />
+    <rect x="3" y="14" width="7" height="7" rx="1.5" />
+    <rect x="14" y="14" width="7" height="7" rx="1.5" />
+  </svg>
+)
+
+export const InfoIcon = () => (
+  <svg {...base}>
+    <circle cx="12" cy="12" r="9" />
+    <path d="M12 16v-4" />
+    <path d="M12 8h.01" />
+  </svg>
+)
+
+
+export const HeadphonesIcon = () => (
+  <svg {...base}>
+    <path d="M3 14v-2a9 9 0 0 1 18 0v2" />
+    <rect x="3" y="14" width="4" height="7" rx="1.5" />
+    <rect x="17" y="14" width="4" height="7" rx="1.5" />
+  </svg>
+)
+
+export const KeyboardIcon = () => (
+  <svg {...base}>
+    <rect x="2" y="6" width="20" height="12" rx="2" />
+    <path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10" />
+  </svg>
+)
+
+export const MonitorIcon = () => (
+  <svg {...base}>
+    <rect x="2" y="3" width="20" height="13" rx="2" />
+    <path d="M8 21h8M12 16v5" />
+  </svg>
+)
+
+export const CableIcon = () => (
+  <svg {...base}>
+    <path d="M7 3v5M17 3v5" />
+    <rect x="5" y="8" width="14" height="6" rx="2" />
+    <path d="M12 14v7" />
+  </svg>
+)

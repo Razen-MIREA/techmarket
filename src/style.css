@@ -80,43 +80,44 @@
 
 /* Тёмная тема — глубокий графитово-зелёный фон без чистого чёрного */
 [data-theme="dark"] {
-  --color-bg: #0e1715;
-  --color-page: #111c19;
-  --color-text: #e5eeea;
-  --color-muted: #a1b2ab;
+  --color-bg: #121413;
+  --color-page: #161918;
+  --color-text: #ebedec;
+  --color-muted: #a3aaa8;
 
-  --color-primary: #69c8b7;
-  --color-primary-dark: #8bd9ca;
-  --color-primary-soft: #1b3832;
-  --color-primary-rgb: 105 200 183;
-  --color-focus: #79d3c3;
+  --color-primary: #62bba9;
+  --color-primary-dark: #8fd6c7;
+  --color-primary-soft: #1f2c29;
+  --color-primary-rgb: 98 187 169;
+  --color-focus: #7ccfbf;
 
-  --color-border: #293d36;
-  --color-border-strong: #3b554b;
-  --color-border-hover: #5c8275;
-  --color-surface: #15231f;
-  --color-surface-accent: #1a302a;
-  --color-card: #172620;
-  --color-header-bg: #111c19;
-  --color-hero-border: #2b423a;
-  --gradient-hero: linear-gradient(135deg, #172923 0%, #14231f 100%);
-  --gradient-media: linear-gradient(180deg, #20332c 0%, #182820 100%);
+  --color-border: #2a302e;
+  --color-border-strong: #3a423f;
+  --color-border-hover: #5d6864;
+  --color-surface: #1a1e1d;
+  --color-surface-accent: #1e2523;
+  --color-card: #1c2120;
+  --color-header-bg: #131615;
+  --color-hero-border: #2a302e;
+  --gradient-hero: linear-gradient(135deg, #1b201f 0%, #181c1b 100%);
+  --gradient-media: linear-gradient(180deg, #e9ecea 0%, #dfe4e2 100%);
 
-  --color-on-primary: #10251f;
+  --color-on-primary: #10201c;
   --color-danger: #ff958a;
   --color-danger-rgb: 255 149 138;
   --color-success: #80d7a3;
   --color-success-bg: #183629;
 
-  --color-footer: #09120f;
-  --color-footer-text: #a8bbb2;
-  --color-footer-link: #e5eeea;
-  --color-footer-border: rgb(255 255 255 / 0.13);
+  --color-footer: #0e1110;
+  --color-footer-text: #b3bab7;
+  --color-footer-link: #eef1f0;
+  --color-footer-border: rgb(255 255 255 / 0.12);
   --color-overlay-rgb: 0 0 0;
 
-  --shadow-sm: none;
-  --shadow-md: none;
-  --shadow-lg: 0 18px 48px rgb(0 0 0 / 0.48);
+  /* Тени в тёмной теме мягкие: карточки чуть «приподняты», а не плоские */
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.35), 0 0 0 1px rgb(255 255 255 / 0.03);
+  --shadow-md: 0 8px 22px rgb(0 0 0 / 0.38);
+  --shadow-lg: 0 18px 48px rgb(0 0 0 / 0.5);
 
   color-scheme: dark;
 }
@@ -1401,10 +1402,10 @@ main + footer a {
     gap: var(--space-md);
   }
   /* В узкой карточке убираем лишний текст и даём названию переноситься по словам */
-  .products-grid:not(.products-slider) .product-card__body { padding: 10px 12px 12px; }
-  .products-grid:not(.products-slider) .product-card__description { display: none; }
-  .products-grid:not(.products-slider) .product-card__category { font-size: 11px; margin-bottom: 4px; }
-  .products-grid:not(.products-slider) .product-card__title {
+  .products-grid .product-card__body { padding: 10px 12px 12px; }
+  .products-grid .product-card__description { display: none; }
+  .products-grid .product-card__category { font-size: 11px; margin-bottom: 4px; }
+  .products-grid .product-card__title {
     font-size: 0.9rem;
     line-height: 1.3;
     overflow-wrap: anywhere;
@@ -1413,20 +1414,20 @@ main + footer a {
     -webkit-box-orient: vertical;
     overflow: hidden;
   }
-  .products-grid:not(.products-slider) .product-card__specs-inline { font-size: 12px; }
-  .products-grid:not(.products-slider) .product-card__price { font-size: 1.05rem; margin: 6px 0 8px; }
-  .products-grid:not(.products-slider) .product-card__actions .button { padding: 8px 10px; font-size: 0.85rem; }
+  .products-grid .product-card__specs-inline { font-size: 12px; }
+  .products-grid .product-card__price { font-size: 1.05rem; margin: 6px 0 8px; }
+  .products-grid .product-card__actions .button { padding: 8px 10px; font-size: 0.85rem; }
   /* «− N +» в узкой карточке: три равных части, число ровно по центру */
-  .products-grid:not(.products-slider) .qty--cart { min-height: 40px; }
-  .products-grid:not(.products-slider) .qty--cart .qty__button,
-  .products-grid:not(.products-slider) .qty--cart .qty__value {
+  .products-grid .qty--cart { min-height: 40px; }
+  .products-grid .qty--cart .qty__button,
+  .products-grid .qty--cart .qty__value {
     flex: 1 1 0;
     min-width: 0;
     width: auto;
     padding: 0;
     text-align: center;
   }
-  .products-grid:not(.products-slider) .qty--cart .qty__value { font-size: 0.9rem; }
+  .products-grid .qty--cart .qty__value { font-size: 0.9rem; }
 
   .product-card__actions .button {
     flex: 1 1 100%;
@@ -4524,14 +4525,14 @@ body:has(dialog[open]) { overflow: hidden; }
   padding: 0;
   border: 0;
   border-radius: 50%;
-  background: rgb(255 255 255 / 0.92);
+  background: var(--color-card);
   color: var(--color-text);
   font-size: 1.5rem;
   line-height: 1;
   cursor: pointer;
   box-shadow: 0 2px 8px rgb(0 0 0 / 0.15);
 }
-.quick-view__close:hover { background: #fff; }
+.quick-view__close:hover { background: var(--color-primary-soft); }
 .quick-view__close:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 
 /* --- 69. Промо на главной: название и цена в одну строку --- */
@@ -4576,15 +4577,690 @@ body:has(dialog[open]) { overflow: hidden; }
 /* На сенсорных экранах «Быстрый просмотр» перекрывал фото и открывался при нажатии на карточку.
    В сетке каталога его прячем: карточка открывается по нажатию на фото или название. */
 @media (hover: none) {
-  .products-grid:not(.products-slider) .product-card__overlay { display: none; }
+  .products-grid .product-card__overlay { display: none; }
   /* После нажатия на сенсорном экране не должен «залипать» эффект наведения: карточка не поднимается, фото не увеличивается */
-  .products-grid:not(.products-slider) .product-card:hover {
+  .products-grid .product-card:hover {
     transform: none;
     box-shadow: var(--shadow-sm);
     border-color: var(--color-border);
   }
-  .products-grid:not(.products-slider) .product-card:hover .product-card__image,
-  .products-grid:not(.products-slider) .product-card:hover .pimg__img {
+  .products-grid .product-card:hover .product-card__image,
+  .products-grid .product-card:hover .pimg__img {
     transform: none;
   }
 }
+
+/* --- Карточка товара: кнопки всегда на одной высоте, независимо от длины текста --- */
+.product-page {
+  align-items: stretch;
+}
+
+.product-page__info {
+  /* Блок с кнопками прижимается к низу колонки, а не «плавает» за коротким текстом */
+  min-height: 100%;
+}
+
+.product-page__title {
+  /* Название всегда занимает две строки: короткое и длинное дают одинаковую высоту шапки */
+  min-height: calc(2 * 1.2em);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.product-page__specs-inline {
+  min-height: calc(2 * 1.5em);
+}
+
+.product-page__actions {
+  margin-top: auto;
+  align-items: stretch;
+}
+
+/* --- Каталог на телефоне: кнопка «В корзину» прижата к низу карточки с отступом --- */
+@media (max-width: 600px) {
+  .products-grid .product-card {
+    display: flex;
+    flex-direction: column;
+  }
+  .products-grid .product-card__body {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    padding-bottom: 14px;
+  }
+  .products-grid .product-card__actions {
+    margin-top: auto;
+    padding-top: 10px;
+  }
+}
+
+/* --- Карточка выбрана (нажата на сенсорном экране): обводка --- */
+.product-card--selected {
+  outline: 2px solid var(--color-primary);
+  outline-offset: -2px;
+}
+
+/* --- Быстрый просмотр на телефоне: по центру экрана --- */
+@media (max-width: 700px) {
+  .quick-view[open] {
+    inset: 0;
+    margin: auto;
+    height: fit-content;
+    max-height: calc(100dvh - 32px);
+  }
+}
+
+/* --- Каталог на телефоне: «В корзину» и счётчик «− N +» одной высоты и одной формы --- */
+@media (max-width: 600px) {
+  .products-grid .product-card__actions .button,
+  .products-grid .product-card__actions .qty--cart {
+    height: 42px;
+    min-height: 42px;
+    box-sizing: border-box;
+    border-radius: var(--radius-sm);
+    margin: 0;
+  }
+  .products-grid .product-card__actions .qty--cart .qty__button,
+  .products-grid .product-card__actions .qty--cart .qty__value {
+    height: 100%;
+    min-height: 0;
+  }
+}
+
+/* --- Быстрого просмотра: «Подробнее о товаре» — кнопка, а не текстовая ссылка --- */
+.quick-view__more {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: stretch;
+  width: 100%;
+  min-height: 44px;
+  margin-top: var(--space-xs);
+  padding: 10px 20px;
+  box-sizing: border-box;
+  color: var(--color-primary);
+  font-weight: 600;
+  text-decoration: none;
+  background: transparent;
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-sm);
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.quick-view__more:hover {
+  background-color: var(--color-primary-soft);
+}
+
+.quick-view__more:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* --- Логотипы (иконки) в меню: видны только в открытом мобильном меню --- */
+.site-nav__icon {
+  display: none;
+}
+
+.site-nav.is-open .site-nav__link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.site-nav.is-open .site-nav__icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  color: var(--color-primary);
+  background-color: var(--color-primary-soft);
+  border-radius: 50%;
+}
+
+.site-nav.is-open .site-nav__icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* --- Ползунок цены: два ползунка на одной полосе --- */
+.price-slider {
+  position: relative;
+  height: 28px;
+  margin: 4px 8px 0;
+}
+
+.price-slider__track {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  left: 0;
+  height: 4px;
+  margin-top: -2px;
+  background: var(--color-border-strong);
+  border-radius: 2px;
+}
+
+.price-slider__fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: var(--color-primary);
+  border-radius: 2px;
+}
+
+.price-slider__input {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 28px;
+  margin: 0;
+  background: none;
+  pointer-events: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.price-slider__input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 22px;
+  height: 22px;
+  pointer-events: auto;
+  background: var(--color-card);
+  border: 2px solid var(--color-primary);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.price-slider__input::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  pointer-events: auto;
+  background: var(--color-card);
+  border: 2px solid var(--color-primary);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.price-slider__input:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 4px rgb(var(--color-primary-rgb) / 0.25);
+}
+
+.price-slider__value {
+  margin: 8px 0 12px;
+  font-weight: 600;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+/* --- Несколько бейджей на карточке: одна колонка слева сверху --- */
+.product-card__badges {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  pointer-events: none;
+}
+
+.product-card__badges .product-card__badge {
+  position: static;
+}
+
+/* --- Граница фото: тонкая линия отделяет фото от текста на каждой карточке --- */
+.product-card__media {
+  border-bottom: 1px solid var(--color-border);
+}
+
+/* --- Белый фон за фото карточек: размытую копию фото по краям убираем --- */
+.product-card__media,
+.product-card__media .pimg {
+  background: #fff;
+}
+
+.product-card__media .pimg__bg {
+  display: none;
+}
+
+/* --- Белый фон за фото в быстром просмотре и на странице товара --- */
+.quick-view__media,
+.quick-view__media .pimg,
+.product-page__media,
+.product-page__media .pimg {
+  background: #fff;
+}
+
+.quick-view__media .pimg__bg,
+.product-page__media .pimg__bg {
+  display: none;
+}
+
+/* --- Страница товара на телефоне: звёзды сразу под названием, без лишнего места --- */
+@media (max-width: 900px) {
+  .product-page__title {
+    min-height: 0;
+  }
+  .product-page__rating {
+    margin-top: -4px;
+  }
+}
+
+/* --- Быстрый просмотр на телефоне: кнопки в один ровный столбец одинаковой высоты --- */
+@media (max-width: 700px) {
+  /* «В корзину» на всю ширину, «В избранное» и «Сравнить» рядом слева и справа */
+  .quick-view__actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--space-sm);
+  }
+  .quick-view__actions > * {
+    box-sizing: border-box;
+    width: 100%;
+    height: 44px;
+    min-height: 44px;
+    margin: 0;
+    padding-inline: 8px;
+    font-size: 0.9rem;
+  }
+  .quick-view__actions > :first-child {
+    grid-column: 1 / -1;
+  }
+  .quick-view__actions .qty--cart .qty__button,
+  .quick-view__actions .qty--cart .qty__value {
+    height: 100%;
+  }
+}
+
+/* --- Просмотр фото на весь экран (ImageViewer) --- */
+.product-page__media,
+.quick-view__media {
+  position: relative;
+}
+
+.zoom-trigger {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  cursor: zoom-in;
+}
+
+.zoom-trigger:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: -4px;
+}
+
+.image-viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  background: rgb(0 0 0 / 0.9);
+}
+
+.image-viewer__toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-sm);
+  padding: var(--space-md);
+}
+
+.image-viewer__btn {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  color: #fff;
+  font-size: 1.4rem;
+  line-height: 1;
+  background: rgb(255 255 255 / 0.12);
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.image-viewer__btn:hover:not(:disabled) {
+  background: rgb(255 255 255 / 0.24);
+}
+
+.image-viewer__btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.image-viewer__btn:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.image-viewer__stage {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  overflow: auto;
+  padding: var(--space-md);
+  touch-action: pinch-zoom pan-x pan-y;
+}
+
+/* Фото не сжимается флексом; размер задаёт компонент, центрируется auto-отступами */
+.image-viewer__img {
+  flex: none;
+  margin: auto;
+  max-width: none;
+  max-height: none;
+  background: #fff;
+  border-radius: var(--radius-md);
+  cursor: zoom-in;
+}
+
+/* При увеличении мышью можно тянуть фото */
+.image-viewer__img--zoomed {
+  cursor: grab;
+}
+
+.image-viewer__stage:active .image-viewer__img--zoomed {
+  cursor: grabbing;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .image-viewer__btn { transition: none; }
+}
+
+/* --- Страница не уезжает вбок на телефоне: лишнее за краем экрана обрезается, а не даёт прокрутку.
+   overflow-x: clip не ломает прилипающую шапку (sticky), в отличие от overflow: hidden --- */
+html,
+body {
+  overflow-x: clip;
+}
+
+/* --- Тёмная тема: фото на светло-сером фоне (не белом) и подсветка карточки --- */
+[data-theme="dark"] .product-card__media,
+[data-theme="dark"] .product-card__media .pimg,
+[data-theme="dark"] .quick-view__media,
+[data-theme="dark"] .quick-view__media .pimg,
+[data-theme="dark"] .product-page__media,
+[data-theme="dark"] .product-page__media .pimg {
+  background: #e4e8e6;
+}
+
+[data-theme="dark"] .product-card:hover {
+  border-color: rgb(var(--color-primary-rgb) / 0.6);
+}
+
+/* --- Анимации действий: нажатие, смена количества, появление счётчика, мягкое появление фото --- */
+.button:active:not(:disabled),
+.icon-button:active,
+.qty__button:active,
+.quick-view__close:active,
+.image-viewer__btn:active {
+  transform: scale(0.96);
+}
+
+/* Число в счётчике «− N +» плавно сменяется, сам счётчик появляется при добавлении в корзину */
+.qty__value--tick {
+  animation: qty-inc 0.22s var(--ease);
+}
+
+/* Увеличение: число приходит справа и уезжает влево */
+.qty__value--inc {
+  animation: qty-inc 0.22s var(--ease);
+}
+
+/* Уменьшение: число приходит слева и уезжает вправо */
+.qty__value--dec {
+  animation: qty-dec 0.22s var(--ease);
+}
+
+.qty--cart {
+  animation: qty-in 0.25s var(--ease);
+}
+
+@keyframes qty-inc {
+  from { opacity: 0; transform: translateX(45%); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes qty-dec {
+  from { opacity: 0; transform: translateX(-45%); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes qty-in {
+  from { opacity: 0; transform: scale(0.94); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Фото мягко проявляется, когда загрузилось */
+.pimg__img {
+  animation: img-in 0.4s var(--ease) both;
+}
+
+@keyframes img-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button:active:not(:disabled),
+  .icon-button:active,
+  .qty__button:active,
+  .quick-view__close:active,
+  .image-viewer__btn:active {
+    transform: none;
+  }
+  .qty__value--tick,
+  .qty__value--inc,
+  .qty__value--dec,
+  .qty--cart,
+  .pimg__img {
+    animation: none;
+  }
+}
+
+/* --- Иконки на плитках категорий --- */
+.category-tile__icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: var(--space-sm);
+  color: var(--color-primary);
+  background-color: var(--color-primary-soft);
+  border-radius: 50%;
+}
+
+.category-tile__icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+/* --- Заголовок раздела: название и ссылка «Весь каталог» на одной линии над общей чертой --- */
+.section-head {
+  align-items: flex-end;
+}
+
+.section-head h2 {
+  min-width: 0;
+  line-height: 1.2;
+}
+
+.section-head__link {
+  padding-bottom: var(--space-sm);
+  white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  .section-head {
+    gap: var(--space-sm) var(--space-md);
+  }
+  .section-head h2 {
+    font-size: 1.35rem;
+  }
+  .section-head__link {
+    font-size: 0.95rem;
+  }
+}
+
+/* --- Стрелка у «Весь каталог»: ровно по центру текста, чуть правее --- */
+.section-head__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding-right: 0;
+}
+
+.section-head__link::after {
+  position: static;
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin: 0;
+  transform: rotate(45deg);
+  transition: transform 0.2s var(--ease);
+}
+
+.section-head__link:hover::after {
+  transform: translate(3px, -3px) rotate(45deg);
+}
+
+/* --- Главная, вверху: две кнопки рядом, одинаковой ширины и высоты --- */
+.hero__actions {
+  display: flex;
+  gap: var(--space-sm);
+}
+
+.hero__actions > .button {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 48px;
+  padding-inline: 12px;
+  white-space: nowrap;
+}
+
+@media (max-width: 420px) {
+  .hero__actions > .button {
+    font-size: 0.9rem;
+  }
+}
+
+/* --- Главная на компьютере: кнопки внизу левой колонки ровно по нижнему краю фото товара --- */
+@media (min-width: 901px) {
+  .hero--split {
+    align-items: stretch;
+  }
+  .hero--split > .hero__content {
+    display: flex;
+    flex-direction: column;
+  }
+  .hero--split .hero__actions {
+    margin-top: auto;
+  }
+  .hero--split > .hero__product {
+    align-self: end;
+  }
+}
+
+/* --- Главная, верхний блок на компьютере: две равные колонки, всё выровнено по верхнему и нижнему краю --- */
+@media (min-width: 901px) {
+  .hero--split {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(32px, 4vw, 56px);
+    align-items: stretch;
+  }
+
+  /* Текст сверху, кнопки внизу: высота колонки задаёт фото, блоки не «плавают» */
+  /* Весь текстовый блок стоит у нижнего края колонки: заголовок, описание и кнопки идут плотно друг за другом */
+  .hero--split > .hero__content {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: var(--space-md);
+  }
+
+  /* Все отступы между блоками текста одинаковые: только gap, без собственных margin у заголовка, описания и кнопок */
+  .hero--split > .hero__content > * {
+    margin: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+
+  /* Фото растягивается на всю высоту колонки: верх совпадает с заголовком, низ с кнопками */
+  .hero--split > .hero__product {
+    align-self: stretch;
+    aspect-ratio: auto;
+    min-height: 320px;
+    height: 100%;
+  }
+
+  .hero--split > .hero__product .pimg {
+    position: absolute;
+    inset: 0;
+  }
+}
+
+/* --- Главная: все сетки блоков с одним отступом и одной шириной --- */
+.category-grid,
+.features,
+.facts-strip,
+.reviews-grid {
+  gap: var(--space-md);
+}
+
+.features,
+.reviews-grid,
+.category-grid,
+.facts-strip {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+#categories,
+#popular,
+#advantages,
+#reviews,
+#faq {
+  max-width: var(--container-width);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* --- Карточка товара: цена и кнопка одним блоком внизу карточки, цена сразу над кнопкой --- */
+.product-card__body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+}
+
+.product-card .product-card__price {
+  margin: auto 0 0;
+}
+
+.product-card .product-card__actions {
+  margin-top: 0;
+  padding-top: 0;
+}
+
+/* --- Все страницы: двухколоночные разделы с одинаковым зазором и равными колонками на компьютере --- */
+@media (min-width: 901px) {
+  .account-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--space-xl);
+  }
+}
+
+.contact-cards {
+  gap: var(--space-xl);
+}
+

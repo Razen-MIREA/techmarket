@@ -76,6 +76,16 @@ export default function Catalog() {
   const [filtersOpen, setFiltersOpen] = useState(false)
 
   const update = (patch) => setFilters((f) => ({ ...f, ...patch }))
+  // Границы ползунка цены — по самому дорогому и самому дешёвому товару, округлённо до тысяч
+  const priceBounds = useMemo(() => {
+    const prices = products.map((p) => p.price)
+    return {
+      min: Math.floor(Math.min(...prices) / 1000) * 1000,
+      max: Math.ceil(Math.max(...prices) / 1000) * 1000,
+    }
+  }, [])
+  const sliderFrom = filters.priceFrom === '' ? priceBounds.min : Number(filters.priceFrom)
+  const sliderTo = filters.priceTo === '' ? priceBounds.max : Number(filters.priceTo)
   const reset = () => setFilters(emptyFilters)
   const hasFilters = JSON.stringify(filters) !== JSON.stringify(emptyFilters)
 
@@ -185,6 +195,46 @@ export default function Catalog() {
 
             <fieldset className="filters__group">
               <legend className="filters__legend">Цена, руб.</legend>
+              <div className="price-slider">
+                <div className="price-slider__track" aria-hidden="true">
+                  <span
+                    className="price-slider__fill"
+                    style={{
+                      left: `${((sliderFrom - priceBounds.min) / (priceBounds.max - priceBounds.min)) * 100}%`,
+                      right: `${100 - ((sliderTo - priceBounds.min) / (priceBounds.max - priceBounds.min)) * 100}%`,
+                    }}
+                  />
+                </div>
+                <input
+                  className="price-slider__input"
+                  type="range"
+                  min={priceBounds.min}
+                  max={priceBounds.max}
+                  step={500}
+                  value={sliderFrom}
+                  aria-label="Цена от"
+                  onChange={(e) => {
+                    const v = Math.min(Number(e.target.value), sliderTo)
+                    update({ priceFrom: v <= priceBounds.min ? '' : String(v) })
+                  }}
+                />
+                <input
+                  className="price-slider__input"
+                  type="range"
+                  min={priceBounds.min}
+                  max={priceBounds.max}
+                  step={500}
+                  value={sliderTo}
+                  aria-label="Цена до"
+                  onChange={(e) => {
+                    const v = Math.max(Number(e.target.value), sliderFrom)
+                    update({ priceTo: v >= priceBounds.max ? '' : String(v) })
+                  }}
+                />
+              </div>
+              <p className="price-slider__value" aria-live="polite">
+                {sliderFrom.toLocaleString('ru-RU')} – {sliderTo.toLocaleString('ru-RU')}{sliderTo >= priceBounds.max ? '+' : ''} руб.
+              </p>
               <div className="filters__range">
                 <label className="filters__field" htmlFor="price-from">
                   <span className="filters__label-text">От</span>

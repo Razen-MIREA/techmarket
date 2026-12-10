@@ -8,7 +8,17 @@ import { readAllReviews } from '../hooks/useAllReviews'
 import { usePageTitle } from '../hooks/usePageTitle'
 import { site, formatRub } from '../siteConfig'
 import { categories, products, formatPrice } from '../products'
+
+// Иконка для каждой категории на плитке
+const categoryIcons = {
+  phones: PhoneIcon,
+  audio: HeadphonesIcon,
+  peripherals: KeyboardIcon,
+  monitors: MonitorIcon,
+  accessories: CableIcon,
+}
 import ProductImage from '../components/ProductImage'
+import { CableIcon, HeadphonesIcon, KeyboardIcon, MonitorIcon, PhoneIcon } from '../components/Icons'
 
 const popular = products.filter((p) => p.popular).slice(0, 3)
 
@@ -93,9 +103,11 @@ export default function Home() {
         <ul className="category-grid">
           {categories.map((c) => {
             const count = products.filter((p) => p.category === c.id).length
+            const Icon = categoryIcons[c.id]
             return (
               <li key={c.id}>
                 <Link className="category-tile" to={`/catalog?category=${c.id}`}>
+                  {Icon && <span className="category-tile__icon" aria-hidden="true"><Icon /></span>}
                   <span className="category-tile__name">{c.label}</span>
                   <span className="category-tile__count">
                     {count} {plural(count, ['товар', 'товара', 'товаров'])}

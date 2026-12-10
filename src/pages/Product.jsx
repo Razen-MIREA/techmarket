@@ -12,6 +12,7 @@ import { useShop } from '../context/ShopContext'
 import { usePageTitle } from '../hooks/usePageTitle'
 import ProductReviews from '../components/ProductReviews'
 import ProductImage from '../components/ProductImage'
+import ImageViewer from '../components/ImageViewer'
 import CartButton from '../components/CartButton'
 
 export default function Product() {
@@ -44,6 +45,7 @@ export default function Product() {
   const favorite = isFavorite(product.id)
   // Вкладки под карточкой: описание, характеристики, доставка. Отзывы — отдельным блоком ниже.
   const [tab, setTab] = useState('description')
+  const [viewerOpen, setViewerOpen] = useState(false)
   const specItems = product.specs.split(' · ')
   const tabs = [
     { id: 'description', label: 'Описание' },
@@ -83,6 +85,8 @@ export default function Product() {
       <article className="product-page">
         <div className="product-page__media">
           <ProductImage className="product-page__image" src={product.image} alt={product.alt} width="800" height="600" />
+          <button type="button" className="zoom-trigger" onClick={() => setViewerOpen(true)} aria-label="Открыть фото на весь экран" />
+          {viewerOpen && <ImageViewer src={product.image} alt={product.alt} onClose={() => setViewerOpen(false)} />}
         </div>
 
         <div className="product-page__info">

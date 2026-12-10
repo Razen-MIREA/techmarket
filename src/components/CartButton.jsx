@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react'
 import { useShop } from '../context/ShopContext'
 
 // «В корзину», а если товар уже в корзине — переключатель «− N +» (как в самой корзине).
@@ -5,6 +6,11 @@ import { useShop } from '../context/ShopContext'
 export default function CartButton({ product, className = '' }) {
   const { cartItems, addToCart, changeQty, removeFromCart } = useShop()
   const item = cartItems.find((i) => i.id === product.id)
+  // Предыдущее количество: нужно, чтобы понять направление анимации числа
+  const prevQty = useRef(null)
+  useEffect(() => {
+    prevQty.current = item ? item.qty : null
+  })
 
   if (!item) {
     return (
@@ -19,6 +25,10 @@ export default function CartButton({ product, className = '' }) {
   }
 
   const { qty } = item
+  // Увеличение — число уезжает влево, уменьшение — вправо
+  const before = prevQty.current
+  const direction = before == null || before === qty ? '' : qty > before ? ' qty__value--inc' : ' qty__value--dec'
+
   return (
     <div className={`qty qty--cart ${className}`.trim()} role="group" aria-label={`В корзине: ${product.name}`}>
       <button
@@ -29,7 +39,7 @@ export default function CartButton({ product, className = '' }) {
       >
         −
       </button>
-      <span className="qty__value" aria-live="polite">{qty}</span>
+      <span key={qty} className={`qty__value qty__value--tick${direction}`} aria-live="polite">{qty}</span>
       <button
         className="qty__button"
         type="button"

@@ -7,17 +7,32 @@ import ProductImage from './ProductImage'
 import CartButton from './CartButton'
 
 export default function ProductCard({ product }) {
-  const { toggleFavorite, isFavorite, toggleCompare, isCompared, openQuickView } = useShop()
-  const { id, name, price, specs, description, alt, image, isNew } = product
+  const { toggleFavorite, isFavorite, toggleCompare, isCompared, openQuickView, quickViewId } = useShop()
+  const { id, name, price, specs, description, alt, image, isNew, popular } = product
   const favorite = isFavorite(id)
   const compared = isCompared(id)
+  const selected = quickViewId === id
+
+  // На сенсорном экране нажатие на карточку открывает быстрый просмотр (шторку снизу),
+  // а не переход на страницу товара. Подробнее — кнопкой в шторке.
+  const onTouchOpen = (event) => {
+    if (window.matchMedia('(hover: none)').matches) {
+      event.preventDefault()
+      openQuickView(id)
+    }
+  }
 
   return (
-    <article className="product-card">
+    <article className={`product-card${selected ? ' product-card--selected' : ''}`}>
       <div className="product-card__media">
         <ProductImage className="product-card__image" src={image} alt={alt} width="480" height="360" loading="lazy" />
-        <Link className="product-card__photo-link" to={`/product/${id}`} tabIndex={-1} aria-hidden="true" />
-        {isNew && <span className="product-card__badge">Новинка</span>}
+        <Link className="product-card__photo-link" to={`/product/${id}`} tabIndex={-1} aria-hidden="true" onClick={onTouchOpen} />
+        {(isNew || popular) && (
+          <div className="product-card__badges">
+            {isNew && <span className="product-card__badge">Новинка</span>}
+            {popular && <span className="product-card__badge">Популярное</span>}
+          </div>
+        )}
         <button
           className="favorite-button"
           type="button"
@@ -54,7 +69,7 @@ export default function ProductCard({ product }) {
           {categories.find((c) => c.id === product.category)?.label}
         </p>
         <h3 className="product-card__title">
-          <Link to={`/product/${id}`}>{name}</Link>
+          <Link to={`/product/${id}`} onClick={onTouchOpen}>{name}</Link>
         </h3>
         <ProductRating productId={id} />
         <p className="product-card__specs-inline">{specs}</p>

@@ -4,6 +4,7 @@ import { useShop } from '../context/ShopContext'
 import { categories, formatPrice } from '../products'
 import { usePageTitle } from '../hooks/usePageTitle'
 import { onImageError } from '../components/ProductImage'
+import CartButton from '../components/CartButton'
 
 const categoryLabel = (product) =>
   categories.find((category) => category.id === product.category)?.label ?? '—'
@@ -20,7 +21,7 @@ const rows = [
 
 export default function Compare() {
   usePageTitle('Сравнение товаров', { noindex: true })
-  const { compareItems, removeFromCompare, clearCompare, addToCart } = useShop()
+  const { compareItems, removeFromCompare, clearCompare } = useShop()
   const [onlyDiff, setOnlyDiff] = useState(false)
 
   // Строка «различается», если у товаров разные значения
@@ -98,7 +99,7 @@ export default function Compare() {
                       </Link>
                       <Link className="compare-product__name" to={`/product/${product.id}`}>{product.name}</Link>
                       <button className="compare-product__remove" type="button" onClick={() => removeFromCompare(product.id)}>Убрать</button>
-                      <button className="button button--primary compare-product__add" type="button" onClick={() => addToCart(product.id)}>В корзину</button>
+                      <CartButton product={product} className="compare-product__add" />
                     </div>
                   </th>
                 ))}

@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { CompareIcon, HeartIcon } from './Icons'
 import ProductRating from './ProductRating'
@@ -6,6 +6,7 @@ import { useShop } from '../context/ShopContext'
 import { categories, formatPrice, getProduct } from '../products'
 import ProductImage from './ProductImage'
 import CartButton from './CartButton'
+import ImageViewer from './ImageViewer'
 
 // Окно быстрого просмотра: открывается с карточки, без перехода на страницу товара.
 export default function QuickView() {
@@ -35,6 +36,7 @@ export default function QuickView() {
 
 function QuickViewBody({ product, onClose }) {
   const { toggleFavorite, isFavorite, toggleCompare, isCompared } = useShop()
+  const [viewerOpen, setViewerOpen] = useState(false)
   const favorite = isFavorite(product.id)
   const compared = isCompared(product.id)
   const category = categories.find((c) => c.id === product.category)
@@ -44,7 +46,9 @@ function QuickViewBody({ product, onClose }) {
       <button className="quick-view__close" type="button" onClick={onClose} aria-label="Закрыть окно">×</button>
       <div className="quick-view__media">
         <ProductImage src={product.image} alt={product.alt} width="800" height="600" />
+        <button type="button" className="zoom-trigger" onClick={() => setViewerOpen(true)} aria-label="Открыть фото на весь экран" />
       </div>
+      {viewerOpen && <ImageViewer src={product.image} alt={product.alt} onClose={() => setViewerOpen(false)} />}
       <div className="quick-view__info">
         {category && <p className="product-page__category">{category.label}</p>}
         <h2 id="quick-view-title" className="quick-view__title">{product.name}</h2>
