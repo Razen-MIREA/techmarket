@@ -43,7 +43,11 @@ export default function YandexMap() {
 
     const initialize = async () => {
       try {
-        await loadYandexMaps(API_KEY)
+        // Ключ с неверным доменом Яндекс не отклоняет явно — ждём ответ не дольше 8 с, иначе запасная карта
+        await Promise.race([
+          loadYandexMaps(API_KEY),
+          new Promise((_, reject) => setTimeout(() => reject(new Error('Карта не ответила вовремя.')), 8000)),
+        ])
         if (cancelled || !mapNode.current || !window.ymaps3) return
 
         const { YMap, YMapDefaultSchemeLayer, YMapDefaultFeaturesLayer, YMapMarker } = window.ymaps3
@@ -74,7 +78,7 @@ export default function YandexMap() {
 
   const searchUrl = `https://yandex.ru/maps/?text=${encodeURIComponent(site.address)}`
 
-  if (!API_KEY || !center) {
+  if (!center) {
     return (
       <div className="yandex-map yandex-map--placeholder">
         <div className="yandex-map__placeholder-content">
@@ -90,8 +94,8 @@ export default function YandexMap() {
     )
   }
 
-  // Если JS API не загрузился (ключ, Referer, блокировщик) — обычная карта без ключа
-  if (mapError) {
+  // Если JS API не загрузился (ключ, Referer, блокировщик) или ключа нет — обычная карта без ключа
+  if (!API_KEY || mapError) {
     const [lon, lat] = center
     return (
       <div className="yandex-map">
